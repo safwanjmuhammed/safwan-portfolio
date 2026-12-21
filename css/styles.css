@@ -1,0 +1,544 @@
+:root {
+  --bg: #FAFAFA;
+  --surface: #FFFFFF;
+  --surface-muted: #F4F4F5;
+  --ink: #09090B;
+  --ink-secondary: #52525B;
+  --ink-tertiary: #71717A;
+  --border: #E4E4E7;
+  --border-strong: #D4D4D8;
+  --accent-bg: #09090B;
+  --accent-ink: #FAFAFA;
+  --spotlight: rgba(9, 9, 11, 0.045);
+  --dot-base: rgba(9, 9, 11, 0.14);
+  --dot-active: rgba(9, 9, 11, 0.55);
+  --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.04), 0 8px 24px -12px rgba(9, 9, 11, 0.08);
+  --shadow-card-hover: 0 2px 6px rgba(9, 9, 11, 0.06), 0 20px 40px -16px rgba(9, 9, 11, 0.14);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-theme="dark"] {
+  --bg: #09090B;
+  --surface: #111113;
+  --surface-muted: #18181B;
+  --ink: #FAFAFA;
+  --ink-secondary: #A1A1AA;
+  --ink-tertiary: #71717A;
+  --border: #27272A;
+  --border-strong: #3F3F46;
+  --accent-bg: #FAFAFA;
+  --accent-ink: #09090B;
+  --spotlight: rgba(250, 250, 250, 0.06);
+  --dot-base: rgba(250, 250, 250, 0.12);
+  --dot-active: rgba(250, 250, 250, 0.65);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.45), 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.45s var(--ease-out-expo), color 0.45s var(--ease-out-expo);
+  overflow-x: hidden;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Scroll progress hairline */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--ink);
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  z-index: 100;
+  pointer-events: none;
+  transition: background-color 0.4s ease;
+}
+
+/* Theme-aware surfaces */
+.surface {
+  background-color: var(--surface);
+  border-color: var(--border);
+  transition: background-color 0.35s var(--ease-out-expo), border-color 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+}
+
+.surface-muted {
+  background-color: var(--surface-muted);
+  border-color: var(--border);
+  transition: background-color 0.35s var(--ease-out-expo), border-color 0.35s var(--ease-out-expo);
+}
+
+.text-primary {
+  color: var(--ink);
+}
+
+.text-secondary {
+  color: var(--ink-secondary);
+}
+
+.text-tertiary {
+  color: var(--ink-tertiary);
+}
+
+.border-hairline {
+  border-color: var(--border);
+}
+
+.btn-primary {
+  background-color: var(--accent-bg);
+  color: var(--accent-ink);
+  transition: transform 0.28s var(--ease-out-expo), opacity 0.2s ease, background-color 0.35s ease, color 0.35s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  transition: transform 0.28s var(--ease-out-expo), background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-ghost:hover {
+  background-color: var(--surface-muted);
+  border-color: var(--ink);
+}
+
+/* Glass header */
+.site-header {
+  background-color: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.35s ease, background-color 0.35s ease;
+}
+
+.site-header.scrolled {
+  border-bottom-color: var(--border);
+}
+
+/* Masked kinetic headline reveal */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.mask-line-inner {
+  display: inline-block;
+  transform: translateY(112%);
+  opacity: 0;
+  animation: maskReveal 0.95s var(--ease-out-expo) forwards;
+}
+
+.mask-delay-1 {
+  animation-delay: 0.08s;
+}
+
+.mask-delay-2 {
+  animation-delay: 0.18s;
+}
+
+.mask-delay-3 {
+  animation-delay: 0.28s;
+}
+
+@keyframes maskReveal {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.hero-fade {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(4px);
+  animation: heroFadeUp 0.9s var(--ease-out-expo) forwards;
+}
+
+.hero-fade-1 {
+  animation-delay: 0.05s;
+}
+
+.hero-fade-2 {
+  animation-delay: 0.36s;
+}
+
+.hero-fade-3 {
+  animation-delay: 0.46s;
+}
+
+.hero-fade-4 {
+  animation-delay: 0.56s;
+}
+
+@keyframes heroFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Scroll reveal system */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(5px);
+  transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo), filter 0.85s var(--ease-out-expo);
+  will-change: opacity, transform, filter;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Self-drawing hairline divider */
+.draw-line {
+  height: 1px;
+  width: 100%;
+  background-color: var(--border);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1.1s var(--ease-out-expo);
+}
+
+.draw-line.in-view {
+  transform: scaleX(1);
+}
+
+/* Interactive project card with spotlight & subtle 3D tilt */
+.project-card {
+  position: relative;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transform-style: preserve-3d;
+  transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo), border-color 0.3s ease, background-color 0.35s ease;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--card-accent, var(--ink)) 14%, transparent), transparent 66%);
+  opacity: 0;
+  transition: opacity 0.38s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+html[data-theme="dark"] .project-card::before {
+  background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--card-accent, var(--ink)) 20%, transparent), transparent 66%);
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-card:hover {
+  border-color: color-mix(in srgb, var(--card-accent, var(--border-strong)) 42%, var(--border));
+  box-shadow: var(--shadow-card-hover);
+}
+
+.project-card .card-visual-svg {
+  color: var(--ink);
+  transition: color 0.38s var(--ease-out-expo);
+}
+
+.project-card:hover .card-visual-svg {
+  color: var(--card-accent, var(--ink));
+}
+
+.project-card .card-domain-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--ink-tertiary);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover .card-domain-dot {
+  background-color: var(--card-accent, var(--ink));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--card-accent, var(--ink)) 55%, transparent);
+}
+
+/* Always-on brand color logo chips */
+.brand-chip {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+  transition: transform 0.28s var(--ease-out-expo), border-color 0.28s ease, background-color 0.28s ease;
+}
+
+.brand-chip .brand-icon {
+  color: var(--brand-color, var(--ink));
+  transition: transform 0.28s var(--ease-out-expo);
+}
+
+.brand-chip:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--brand-color, var(--ink)) 52%, var(--border));
+  background-color: color-mix(in srgb, var(--brand-color, var(--ink)) 7%, var(--surface));
+}
+
+.brand-chip:hover .brand-icon {
+  transform: scale(1.1);
+}
+
+/* Store & repo icon badges (always showing brand color) */
+.store-link-badge {
+  border: 1px solid var(--border);
+  background-color: var(--surface-muted);
+  color: var(--ink);
+  transition: transform 0.25s var(--ease-out-expo), border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.store-link-badge .store-icon {
+  color: var(--link-accent, var(--ink));
+}
+
+.store-link-badge:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--link-accent, var(--ink)) 55%, var(--border));
+  background-color: color-mix(in srgb, var(--link-accent, var(--ink)) 9%, var(--surface));
+}
+
+.project-card>* {
+  position: relative;
+  z-index: 2;
+}
+
+/* Animated SVG stroke draw */
+.svg-pulse-path {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 0;
+  animation: dashFlow 5s linear infinite;
+}
+
+@keyframes dashFlow {
+  0% {
+    stroke-dashoffset: 180;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Subtle status pulse */
+.status-dot {
+  position: relative;
+  display: inline-flex;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--ink);
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 1px solid var(--ink);
+  opacity: 0.45;
+  animation: minimalPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes minimalPing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+
+  75%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* Nav active link underline */
+.nav-link {
+  position: relative;
+  color: var(--ink-secondary);
+  transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--ink);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.nav-link.active::after,
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Filter pill active state */
+.filter-pill {
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+  background: transparent;
+  transition: all 0.28s var(--ease-out-expo);
+}
+
+.filter-pill:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.filter-pill.active {
+  background-color: var(--accent-bg);
+  color: var(--accent-ink);
+  border-color: var(--accent-bg);
+}
+
+/* Architecture node */
+.arch-node {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.arch-node:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.arch-node.active {
+  background-color: var(--accent-bg);
+  color: var(--accent-ink);
+  border-color: var(--accent-bg);
+  transform: translateY(-2px);
+}
+
+.arch-node.active .arch-node-sub {
+  color: color-mix(in srgb, var(--accent-ink) 72%, transparent);
+}
+
+/* Accordion smooth height */
+.exp-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-out-expo);
+}
+
+.exp-item.open .exp-body {
+  grid-template-rows: 1fr;
+}
+
+.exp-body-inner {
+  overflow: hidden;
+}
+
+.exp-chevron {
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.exp-item.open .exp-chevron {
+  transform: rotate(180deg);
+}
+
+/* Modal transitions */
+#project-modal {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#project-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#project-modal-panel {
+  transform: translateY(20px) scale(0.98);
+  transition: transform 0.4s var(--ease-out-expo);
+}
+
+#project-modal.open #project-modal-panel {
+  transform: translateY(0) scale(1);
+}
+
+/* Toast */
+#toast {
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s var(--ease-out-expo), opacity 0.3s ease;
+}
+
+#toast.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+/* Hero canvas */
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .mask-line-inner,
+  .hero-fade,
+  .reveal,
+  .draw-line {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .status-dot::after,
+  .svg-pulse-path {
+    animation: none !important;
+  }
+}
