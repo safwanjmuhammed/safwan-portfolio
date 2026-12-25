@@ -213,7 +213,7 @@ const PROJECTS = [
     id: "multi-tenant",
     title: "Multi-Brand Mobile Architecture",
     subtitle: "Shared Flutter core for multi-brand mobile delivery",
-    company: "Enterprise Mobile Platform",
+    company: "Abel Techsoft Pvt. Ltd",
     period: "Jul 2026 – Oct 2026",
     category: "architecture",
     categoryLabel: "Architecture",
@@ -234,7 +234,7 @@ const PROJECTS = [
 
 const EXPERIENCE = [
   {
-    company: "Enterprise Mobile Product",
+    company: "Abel Techsoft Pvt. Ltd",
     role: "Mobile Developer",
     period: "Jul 2026 – Oct 2026",
     project: "Multi-Brand Flutter Platform",
