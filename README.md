@@ -1,29 +1,20 @@
-# Safwan J Muhammed — Portfolio
+# safwan-portfolio
 
-Personal portfolio website showcasing Flutter & Dart engineering work, production Android & iOS applications, open-source packages, career timeline, and technical stack.
+Static personal portfolio website.
 
-## Project Structure
+## Live Site
 
-```text
-safwan-portfolio/
-├── index.html       # Semantic HTML layout and modal/header/footer structure
-├── css/
-│   └── styles.css   # Theme variables (light/dark monochrome), animations, and component styles
-├── js/
-│   ├── data.js      # Projects, experience timeline, skills, and brand icon metadata
-│   └── main.js      # Rendering, filtering, project modal, theme toggle, and canvas interactions
-├── .gitignore
-└── README.md
-```
+https://safwanjmuhammed.github.io/safwanjmuhammed/
 
-## Local Preview
+## Basic Setup
 
-Open `index.html` directly in any browser, or run a local static server from the project root:
+1. Clone the repository:
 
-```bash
-python -m http.server 8000
-```
+   ```bash
+   git clone https://github.com/safwanjmuhammed/safwan-portfolio.git
+   cd safwan-portfolio
+   ```
 
-Then visit `http://localhost:8000`.
+## Documentation
 
-Test push
+Technical and architectural details live in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
